@@ -270,7 +270,7 @@ namespace SLAUSolver
             return x;
         }
 
-        // ==================== ВСПОМОГАТЕЛЬНЫЕ МЕТОДЫ ====================
+        // ВСПОМОГАТЕЛЬНЫЕ МЕТОДЫ
 
         private double Determinant(double[,] m)
         {
