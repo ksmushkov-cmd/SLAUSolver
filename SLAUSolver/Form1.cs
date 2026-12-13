@@ -48,18 +48,32 @@ namespace SLAUSolver
 
         private void menuGenerate_Click(object sender, EventArgs e)
         {
+            // Спрашиваем у пользователя размер матрицы
+            string input = Prompt.ShowDialog("Введите размер матрицы N (от 2 до 50):", "Генерация матрицы");
+            if (string.IsNullOrWhiteSpace(input)) return;
+
+            if (!int.TryParse(input, out int n) || n < 2 || n > 50)
+            {
+                MessageBox.Show("Некорректный размер. Введите целое число от 2 до 50.", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             var rand = new Random();
-            int n = rand.Next(2, 6); // Для теста генерируем от 2 до 5
             SetupGrid(n);
 
             for (int i = 0; i < n; i++)
             {
                 for (int j = 0; j < n; j++)
                 {
+                    // Генерируем числа от -10 до 10 с двумя знаками после запятой
                     dgvMatrix.Rows[i].Cells[j].Value = Math.Round(rand.NextDouble() * 20 - 10, 2).ToString(CultureInfo.InvariantCulture);
                 }
+                // Заполняем вектор B
                 dgvMatrix.Rows[i].Cells[n].Value = Math.Round(rand.NextDouble() * 20 - 10, 2).ToString(CultureInfo.InvariantCulture);
             }
+
+            rtbResult.Clear();
+            rtbResult.AppendText($"Сгенерирована матрица {n}x{n}.\r\n");
         }
 
         private void menuClear_Click(object sender, EventArgs e)
