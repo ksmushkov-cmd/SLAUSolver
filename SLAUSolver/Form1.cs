@@ -36,7 +36,7 @@ namespace SLAUSolver
                 dgvMatrix.Columns.Add($"c{i}", $"x{i + 1}");
 
             // Последняя колонка - для вектора B
-            dgvMatrix.Columns.Add("B", "B");
+            dgvMatrix.Columns.Add("B", "Св. члены (B)");
 
             for (int i = 0; i < n; i++)
                 dgvMatrix.Rows.Add();
@@ -347,7 +347,7 @@ namespace SLAUSolver
             return double.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out v);
         }
 
-        // ==================== ЗАГРУЗКА / ЭКСПОРТ ====================
+        // ЗАГРУЗКА / ЭКСПОРТ
 
         private void menuLoadExcel_Click(object sender, EventArgs e)
         {

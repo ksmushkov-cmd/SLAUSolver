@@ -21,6 +21,8 @@
         private System.Windows.Forms.CheckBox chkGauss;
         private System.Windows.Forms.CheckBox chkJordanGauss;
         private System.Windows.Forms.CheckBox chkCramer;
+
+        private System.Windows.Forms.GroupBox grpResult;
         private System.Windows.Forms.RichTextBox rtbResult;
 
         protected override void Dispose(bool disposing)
@@ -48,13 +50,15 @@
             this.chkGauss = new System.Windows.Forms.CheckBox();
             this.chkJordanGauss = new System.Windows.Forms.CheckBox();
             this.chkCramer = new System.Windows.Forms.CheckBox();
+
+            this.grpResult = new System.Windows.Forms.GroupBox();
             this.rtbResult = new System.Windows.Forms.RichTextBox();
 
             // === MenuStrip ===
             this.menuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
                 this.menuFile, this.menuCalculate, this.menuClear });
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
-            this.menuStrip1.Size = new System.Drawing.Size(1000, 24);
+            this.menuStrip1.Size = new System.Drawing.Size(1200, 24);
 
             // === Файл ===
             this.menuFile.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
@@ -74,7 +78,7 @@
             this.menuSaveExcel.Text = "Экспорт в Excel";
             this.menuSaveExcel.Click += new System.EventHandler(this.menuSaveExcel_Click);
 
-            this.menuSaveGoogle.Text = "Экспорт в Google Table (CSV)";
+            this.menuSaveGoogle.Text = "Экспорт в Google Table";
             this.menuSaveGoogle.Click += new System.EventHandler(this.menuSaveGoogle_Click);
 
             this.menuExit.Text = "Выход";
@@ -87,16 +91,16 @@
             this.menuClear.Text = "Очистить";
             this.menuClear.Click += new System.EventHandler(this.menuClear_Click);
 
-            // === DataGridView ===
+            // === DataGridView (Слева) ===
             this.dgvMatrix.Location = new System.Drawing.Point(12, 40);
-            this.dgvMatrix.Size = new System.Drawing.Size(500, 400);
+            this.dgvMatrix.Size = new System.Drawing.Size(500, 500);
             this.dgvMatrix.AllowUserToAddRows = false;
             this.dgvMatrix.AllowUserToDeleteRows = false;
             this.dgvMatrix.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvMatrix.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
 
             // === Группа методов ===
-            this.grpMethods.Location = new System.Drawing.Point(12, 450);
+            this.grpMethods.Location = new System.Drawing.Point(12, 550);
             this.grpMethods.Size = new System.Drawing.Size(500, 60);
             this.grpMethods.Text = "Методы";
 
@@ -107,7 +111,7 @@
 
             this.chkJordanGauss.AutoSize = true;
             this.chkJordanGauss.Location = new System.Drawing.Point(150, 25);
-            this.chkJordanGauss.Text = "Метод Жордана-Гаусса";
+            this.chkJordanGauss.Text = "Жордана-Гаусса";
 
             this.chkCramer.AutoSize = true;
             this.chkCramer.Location = new System.Drawing.Point(340, 25);
@@ -117,18 +121,23 @@
             this.grpMethods.Controls.Add(this.chkJordanGauss);
             this.grpMethods.Controls.Add(this.chkCramer);
 
-            // === RichTextBox (Результаты) ===
-            this.rtbResult.Location = new System.Drawing.Point(12, 520);
-            this.rtbResult.Size = new System.Drawing.Size(500, 200);
+            // === Группа результатов (Справа) ===
+            this.grpResult.Location = new System.Drawing.Point(530, 40);
+            this.grpResult.Size = new System.Drawing.Size(640, 570);
+            this.grpResult.Text = "Результаты решения";
+
+            this.rtbResult.Dock = System.Windows.Forms.DockStyle.Fill;
             this.rtbResult.ReadOnly = true;
-            this.rtbResult.Font = new System.Drawing.Font("Consolas", 9F);
+            this.rtbResult.Font = new System.Drawing.Font("Consolas", 10F);
+
+            this.grpResult.Controls.Add(this.rtbResult);
 
             // === Form1 ===
-            this.ClientSize = new System.Drawing.Size(1000, 750);
+            this.ClientSize = new System.Drawing.Size(1200, 630);
             this.Controls.Add(this.menuStrip1);
             this.Controls.Add(this.dgvMatrix);
             this.Controls.Add(this.grpMethods);
-            this.Controls.Add(this.rtbResult);
+            this.Controls.Add(this.grpResult);
             this.MainMenuStrip = this.menuStrip1;
             this.Text = "Лабораторная работа №6 — Методы решения СЛАУ";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
